@@ -1,0 +1,25 @@
+/* TV screen: full-bleed photo with a blurred copy behind it so portrait and landscape shots both fill 16:9.
+   Slow drift per photo is the one deliberate motion. Large text for reading from across a room. */
+html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:none;
+  font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#fff}
+.layer{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.layer.on{opacity:1}
+.blur{position:absolute;inset:-6%;background-size:cover;background-position:center;filter:blur(38px) brightness(.55)}
+.layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:50% 50%}
+.layer.zoom-in img{animation:zin linear forwards}
+.layer.zoom-out img{animation:zout linear forwards}
+@keyframes zin{from{transform:scale(1)}to{transform:scale(1.07)}}
+@keyframes zout{from{transform:scale(1.07)}to{transform:scale(1)}}
+
+.caption{position:absolute;left:4vw;bottom:5vh;max-width:70vw;background:rgba(0,0,0,.55);padding:1.1vh 1.6vw;
+  border-left:.6vh solid #ffd23f;display:flex;flex-direction:column;gap:.3vh;backdrop-filter:blur(6px)}
+.caption .tag{font-size:max(14px,1.8vh);opacity:.85}
+.caption .who{font-size:max(26px,4.6vh);font-weight:600;line-height:1.1;overflow-wrap:anywhere}
+.idle{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:0 8vw;
+  background:radial-gradient(ellipse at 50% 120%,#233,#000 70%);font-size:max(20px,3.2vh)}
+.idle .big{font-size:max(40px,8vh);font-weight:700;margin:0 0 2vh;line-height:1.05}
+.idle p{margin:.5vh 0}
+.join{position:absolute;right:3vw;top:3vh;background:rgba(0,0,0,.5);padding:.8vh 1.2vw;font-size:max(14px,2vh);border-radius:4px}
+.offline{position:absolute;left:0;right:0;top:0;background:#b3261e;text-align:center;padding:.8vh;font-size:max(14px,2vh)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.layer.zoom-in img,.layer.zoom-out img{animation:none}}

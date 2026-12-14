@@ -1,0 +1,23 @@
+/* Thank-you page: a cinema ticket. Teal and mustard, nothing else on the page. */
+:root{--teal:#0f6b66;--teal-d:#0a4b47;--mustard:#f2b632;--paper:#fff8e8;--ink:#13302e}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--teal);padding:24px;
+  font:18px/1.55 "Trebuchet MS","Gill Sans",sans-serif;color:var(--ink)}
+.ticket{display:flex;max-width:820px;width:100%;filter:drop-shadow(0 14px 0 var(--teal-d));
+  animation:slide .7s cubic-bezier(.2,.9,.3,1.1) both}
+.stub{flex:0 0 200px;background:var(--mustard);padding:28px 20px;display:flex;flex-direction:column;justify-content:space-between;
+  border-radius:14px 0 0 14px;border-right:3px dashed var(--ink);}
+.admit{margin:0;font-weight:700;letter-spacing:.04em}
+.who{font:700 1.5rem/1.1 Georgia,serif;margin:auto 0 0;word-break:break-word}
+.body{flex:1;background:var(--paper);padding:40px 36px;border-radius:0 14px 14px 0}
+h1{font:700 clamp(1.8rem,4vw,2.6rem)/1.1 Georgia,serif;margin:0 0 16px}
+.warn{background:#ffe7a8;padding:8px 12px;border-left:5px solid var(--ink);font-size:.9rem}
+.actions{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:26px}
+.actions a{color:var(--teal-d)}
+.actions .primary{background:var(--teal);color:#fff;padding:12px 22px;text-decoration:none;border-radius:999px;font-weight:700}
+.actions .primary:hover{background:var(--teal-d)}
+a:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
+@keyframes slide{from{transform:translateY(40px) rotate(-3deg);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:640px){.ticket{flex-direction:column}.stub{flex:none;border-radius:14px 14px 0 0;border-right:0;border-bottom:3px dashed var(--ink);min-height:110px}
+  .admit{margin:0;font-weight:700;letter-spacing:.04em}.body{border-radius:0 0 14px 14px;padding:28px 22px}}
+@media (prefers-reduced-motion:reduce){.ticket{animation:none}}

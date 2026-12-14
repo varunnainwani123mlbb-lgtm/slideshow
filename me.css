@@ -1,0 +1,28 @@
+/* My-photos page: a contact sheet. Pale grey-green, serif type, film-edge sprockets on each frame. */
+:root{--sheet:#dfe6dc;--film:#21261f;--ink:#21261f;--red:#a5281b;--moss:#51654a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sheet);color:var(--ink);font:18px/1.55 Georgia,"Times New Roman",serif}
+.top{display:flex;justify-content:space-between;align-items:baseline;padding:28px 32px;border-bottom:6px double var(--ink)}
+h1{margin:0;font-size:2.2rem;font-style:italic;font-weight:400}
+.top a{color:var(--moss);font-family:Verdana,sans-serif;font-size:.9rem}
+main{max-width:1000px;margin:0 auto;padding:28px 20px 60px}
+.count,.empty{font-size:1.1rem;max-width:56ch}
+.msg{padding:10px 14px;border-left:6px solid var(--moss);background:#eef3ea;font-family:Verdana,sans-serif;font-size:.9rem}
+.msg.error{border-color:var(--red);background:#f6dcd7}
+.strip{list-style:none;margin:28px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px 22px}
+.strip li{background:var(--film);padding:22px 0 10px;position:relative;
+  background-image:repeating-linear-gradient(90deg,var(--sheet) 0 10px,transparent 10px 24px);
+  background-size:100% 8px;background-repeat:no-repeat;background-position:0 7px;
+  transition:transform .2s}
+.strip li:nth-child(3n+1){transform:rotate(-.8deg)}
+.strip li:nth-child(3n+2){transform:rotate(.5deg)}
+.strip li:hover{transform:rotate(0) scale(1.03);z-index:2}
+.strip img{display:block;width:calc(100% - 24px);aspect-ratio:4/3;object-fit:cover;margin:0 12px;background:#555}
+.strip form{padding:8px 12px 0;text-align:right}
+button{font:.85rem Verdana,sans-serif;padding:6px 12px;border:1px solid var(--sheet);background:transparent;color:var(--sheet);cursor:pointer}
+button:hover{background:var(--red);border-color:var(--red)}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.wipe{margin-top:48px;padding-top:20px;border-top:1px solid var(--ink);max-width:56ch}
+.wipe button{border-color:var(--red);color:var(--red);padding:10px 16px}
+.wipe button:hover{color:#fff}
+@media (prefers-reduced-motion:reduce){.strip li{transition:none}}
